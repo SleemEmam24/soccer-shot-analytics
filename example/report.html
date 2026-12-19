@@ -1,0 +1,29 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soccer Shot Analytics</title><style>
+body{font:16px system-ui;background:#10251e;color:#f1fff7;margin:40px auto;padding:0 18px;max-width:900px}
+h1{font-size:42px} a{color:#a8ebff} table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #486c5c} svg{width:min(100%,520px);display:block}
+</style><h1>Soccer Shot Analytics</h1>
+<p>Fictional matches · 1,415 training shots · 474 held-out shots</p>
+<h2>Does shot context beat a constant prediction?</h2>
+<p>Brier score (lower is better): <strong>0.1121</strong> for the model
+versus <strong>0.1379</strong> for the training average.</p>
+<p>The model groups shots by distance, position across the goal and contact type.
+Matches 1–60 train the model; matches 61–80 evaluate it.</p>
+<h2>Shot map · Match 61</h2>
+<svg viewBox="0 0 440 520" role="img" aria-label="Shot locations, with the goal at left">
+<rect x="25" y="10" width="405" height="500" fill="#184b38" stroke="#ade5c7"/>
+<path d="M25 227 H12 V293 H25 M25 95 H223 V425 H25" fill="none" stroke="#ade5c7"/>
+<circle cx="227.8" cy="457.1" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="92.2" cy="421.1" r="7.8" fill="#90dcff" opacity=".78"/><circle cx="281.8" cy="406.7" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="374.2" cy="388.7" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="98.2" cy="166.4" r="7.8" fill="#ffd166" opacity=".78"/><circle cx="98.2" cy="110.6" r="7.8" fill="#90dcff" opacity=".78"/><circle cx="310.6" cy="461.6" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="173.8" cy="414.8" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="329.8" cy="347.3" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="266.2" cy="82.7" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="232.6" cy="67.4" r="4.8" fill="#90dcff" opacity=".78"/><circle cx="247.0" cy="112.4" r="4.8" fill="#ffd166" opacity=".78"/><circle cx="194.2" cy="134.0" r="7.8" fill="#90dcff" opacity=".78"/><circle cx="187.0" cy="467.0" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="97.0" cy="223.1" r="12.5" fill="#ffd166" opacity=".78"/><circle cx="262.6" cy="306.8" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="178.6" cy="381.5" r="7.8" fill="#90dcff" opacity=".78"/><circle cx="88.6" cy="256.4" r="9.1" fill="#90dcff" opacity=".78"/><circle cx="373.0" cy="443.6" r="5.1" fill="#90dcff" opacity=".78"/><circle cx="77.8" cy="105.2" r="7.8" fill="#90dcff" opacity=".78"/><circle cx="310.6" cy="262.7" r="5.8" fill="#90dcff" opacity=".78"/></svg><p>Gold = goal. Blue = no goal. Larger dots mean higher estimated xG.
+Both teams' shots are oriented toward the goal on the left.</p>
+<h2>Team totals on held-out matches</h2>
+<table><thead><tr><th>Team</th><th>Shots</th><th>Goals</th><th>xG</th></tr></thead>
+<tbody><tr><td>Cedar FC</td><td>134</td><td>30</td><td>22.91</td></tr><tr><td>River FC</td><td>130</td><td>16</td><td>17.83</td></tr><tr><td>Valley FC</td><td>132</td><td>18</td><td>17.19</td></tr><tr><td>Summit FC</td><td>78</td><td>14</td><td>12.20</td></tr></tbody></table>
+<h2>Calibration by prediction band</h2>
+<table><thead><tr><th>xG band</th><th>Shots</th><th>Average predicted</th><th>Observed goal rate</th></tr></thead>
+<tbody><tr><td>0% to 10%</td><td>298</td><td>6.3%</td><td>6.4%</td></tr><tr><td>10% to 20%</td><td>24</td><td>13.5%</td><td>8.3%</td></tr><tr><td>20% to 35%</td><td>106</td><td>24.9%</td><td>29.2%</td></tr><tr><td>35% to 100%</td><td>46</td><td>47.1%</td><td>56.5%</td></tr></tbody></table>
+<p>Empty bands are omitted. Small groups can have unstable observed rates.</p>
+<p><a href="team_summary.csv">Team summary CSV</a> · <a href="predictions.csv">Shot predictions CSV</a></p>
+<p>This demonstrates model evaluation on generated data only. It does not estimate real player ability.</p>
+</html>
